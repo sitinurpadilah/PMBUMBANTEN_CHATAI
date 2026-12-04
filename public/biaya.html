@@ -5,8 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Biaya Kuliah - PMB Universitas Muhammadiyah Banten</title>
     <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/chat-widget.css">
 </head>
-<body>
+<body class="tuition-body">
     <header>
         <div class="logo">PMB KAMPUS <span>2027/2028</span></div>
         <nav>
@@ -16,9 +17,10 @@
                 <div class="nav-dropdown-menu">
                     <a href="/program-studi.html">Program Studi</a>
                     <a href="/biaya.html">Biaya Kuliah</a>
+                    <a href="/alur-rpl.html">Program RPL</a>
                     <a href="/#jadwal">Jadwal Pendaftaran</a>
                     <a href="/#alur">Alur Pendaftaran</a>
-                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfvB9U4E2m_LwR2J-Ted97Fp2P2p7KSf-PXfUWiD4v58hj1pQ/viewform" target="_blank" rel="noopener noreferrer">Beasiswa KIP</a>
+                    <a href="/#beasiswa-kip">Beasiswa KIP</a>
                 </div>
             </details>
             <a href="">Daftar</a>
@@ -32,23 +34,26 @@
 
     <main class="tuition-page">
         <section class="tuition-intro">
-            <span class="campus-eyebrow">Informasi Biaya Pendidikan</span>
-            <h1>Rincian Biaya Kuliah</h1>
-            <p>Informasi biaya pendidikan Universitas Muhammadiyah Banten akan ditampilkan melalui dokumen resmi agar calon mahasiswa dapat melihat rincian dengan jelas.</p>
+            <span class="campus-eyebrow">BIAYA PENDIDIKAN UMBANTEN</span>
+            <h1>Kuliah Dengan Harga Terjangkau</h1>
+            <p>Di Universitas Muhammadiyah Banten, kami percaya bahwa pendidikan tinggi harus bisa diakses oleh semua kalangan. Karena itu, kami menghadirkan biaya pendidikan yang terjangkau, dapat dicicil per bulan dan tersedia beragam beasiswa untuk membantu biaya kuliah.</p>
         </section>
 
         <section class="tuition-document" aria-label="Dokumen PDF biaya pendidikan">
-            <div class="tuition-pdf-placeholder">
-                <div class="pdf-file-mark" aria-hidden="true">PDF</div>
-                <h2>Dokumen Biaya Mahasiswa Baru</h2>
-                <p>PDF biaya resmi belum tersedia. Setelah file diunggah, pratinjau dan tombol unduh akan tersedia di bagian ini.</p>
-                <button class="pdf-download-button" type="button" disabled>PDF Belum Tersedia</button>
+            <div class="tuition-cost-card">
+                <iframe
+                    class="tuition-pdf-preview"
+                    src="/documents/biaya-mahasiswa-baru-rpl-2026-2027.pdf#toolbar=0&amp;navpanes=0&amp;view=FitH"
+                    title="Pratinjau biaya mahasiswa baru dan RPL Universitas Muhammadiyah Banten tahun akademik 2026/2027">
+                </iframe>
             </div>
+            <a class="pdf-download-button" href="/documents/biaya-mahasiswa-baru-rpl-2026-2027.pdf" download="BIAYA-MAHASISWA-BARU-DAN-RPL-UMBANTEN-T.A-2026-2027.pdf">↓&nbsp; DOWNLOAD</a>
         </section>
     </main>
 
     <footer class="tuition-footer">
         &copy; 2026 Panitia Penerimaan Mahasiswa Baru Universitas Muhammadiyah Banten.
     </footer>
+    <script src="/js/chat-widget.js"></script>
 </body>
 </html>

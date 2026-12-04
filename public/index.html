@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PMB Online - Pendaftaran Mahasiswa Baru</title>
-   <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/chat-widget.css">
 </head>
 <body>
 
@@ -18,9 +19,10 @@
                 <div class="nav-dropdown-menu">
                     <a href="/program-studi.html">Program Studi</a>
                     <a href="/biaya.html">Biaya Kuliah</a>
+                    <a href="/alur-rpl.html">Program RPL</a>
                     <a href="/#jadwal">Jadwal Pendaftaran</a>
                     <a href="/#alur">Alur Pendaftaran</a>
-                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfvB9U4E2m_LwR2J-Ted97Fp2P2p7KSf-PXfUWiD4v58hj1pQ/viewform" target="_blank" rel="noopener noreferrer">Beasiswa KIP</a>
+                    <a href="/#beasiswa-kip">Beasiswa KIP</a>
                 </div>
             </details>
             <a href="">Daftar</a>
@@ -118,6 +120,60 @@
         </div>
     </section>
 
+    <section class="rpl-home-section" id="rpl" aria-labelledby="rpl-home-title">
+        <div class="rpl-home-copy">
+            <span class="campus-eyebrow">Rekognisi Pembelajaran Lampau (RPL) di UMBANTEN</span>
+            <h2 id="rpl-home-title">Program RPL S.Kom – Lulus Sarjana Dalam 1,5 Tahun!</h2>
+            <p>Punya pengalaman kerja di bidang komputer atau IT tapi belum punya gelar sarjana?</p>
+            <p>Kini saatnya mengubah pengalaman kerjamu menjadi gelar S.Kom hanya dalam waktu <strong>1,5 tahun</strong> melalui Program RPL (Rekognisi Pembelajaran Lampau) di Universitas Muhammadiyah Banten.</p>
+            <h3>Apa itu RPL?</h3>
+            <p><strong>Rekognisi Pembelajaran Lampau (RPL)</strong> adalah pengakuan terhadap pengetahuan dan keterampilan yang telah kamu peroleh di luar pendidikan formal, baik dari pengalaman kerja, pelatihan, kursus, maupun sertifikasi.</p>
+            <p>Dengan RPL, kamu bisa menghemat waktu, tenaga, dan biaya untuk meraih gelar Sarjana Komputer (S.Kom) secara legal dan diakui.</p>
+            <a class="rpl-home-button" href="/alur-rpl.html#dokumen-rpl">Alur RPL</a>
+        </div>
+        <div class="rpl-home-flyer">
+            <iframe
+                class="rpl-flyer-preview"
+                src="/documents/alur-rpl-umbanten-2026-2027.pdf#toolbar=0&amp;navpanes=0&amp;view=FitH"
+                title="Flyer program dan alur pendaftaran RPL UMBANTEN tahun akademik 2026/2027"
+                loading="lazy">
+                <a href="/documents/alur-rpl-umbanten-2026-2027.pdf">Lihat flyer RPL</a>
+            </iframe>
+        </div>
+    </section>
+
+    <section class="scholarship-section" id="beasiswa-kip" aria-labelledby="scholarship-title">
+        <div class="scholarship-heading">
+            <span class="campus-eyebrow">Pilihan Kelas &amp; Program Beasiswa di Umbanten</span>
+            <h2 id="scholarship-title">Fleksibel Kuliahnya, Banyak Pilihan Beasiswanya!</h2>
+        </div>
+        <div class="scholarship-grid">
+            <article class="scholarship-column">
+                <h3>Pilihan Kelas Kuliah</h3>
+                <p>UMBANTEN menyediakan <strong>berbagai pilihan kelas</strong> yang bisa disesuaikan dengan kebutuhan dan kondisi kamu.</p>
+                <ul class="scholarship-list">
+                    <li>Kelas Reguler Pagi</li>
+                    <li>Kelas Reguler Malam</li>
+                    <li>Kelas Karyawan</li>
+                </ul>
+            </article>
+            <article class="scholarship-column">
+                <h3>Program Beasiswa</h3>
+                <p>UMBANTEN menyediakan <strong>beragam beasiswa</strong> untuk mendukung mahasiswa dari berbagai latar belakang.</p>
+                <ul class="scholarship-list">
+                    <li>Beasiswa KIP Kuliah</li>
+                    <li>Beasiswa Persyarikatan</li>
+                    <li>Beasiswa Tahfidz</li>
+                    <li>Beasiswa Warga Sekitar</li>
+                    <li>Beasiswa Alumni Sekolah Muhammadiyah/Warga Muhammadiyah</li>
+                </ul>
+            </article>
+        </div>
+        <div class="scholarship-action">
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSfvB9U4E2m_LwR2J-Ted97Fp2P2p7KSf-PXfUWiD4v58hj1pQ/viewform" target="_blank" rel="noopener noreferrer">Kebijakan Beasiswa</a>
+        </div>
+    </section>
+
     <section class="registration-links" aria-labelledby="registration-links-title">
         <div class="section-title">
             <span class="campus-eyebrow">Link Pendaftaran</span>
@@ -202,6 +258,7 @@
                 <h2>Tautan</h2>
                 <a href="/program-studi.html">Program Studi</a>
                 <a href="/biaya.html">Biaya Kuliah</a>
+                <a href="/alur-rpl.html">Program RPL</a>
                 <a href="#jadwal">Jadwal Pendaftaran</a>
                 <a href="#alur">Alur Pendaftaran</a>
             </nav>
@@ -211,26 +268,8 @@
         </div>
     </footer>
 
-    <!-- Tombol & Widget Chat AI -->
-    <button class="chat-toggle-btn" id="chatToggleButton">
-        💬 Tanya Asisten PMB
-    </button>
-
-    <div class="chat-widget" id="chatWidget">
-        <div class="chat-header">
-            <span>Asisten Virtual PMB</span>
-            <button class="close-chat" id="closeChatButton">&times;</button>
-        </div>
-        <div class="chat-box" id="chatBox">
-            <div class="message bot-message">Assalamu'alaikum! Saya Asisten PMB Universitas Muhammadiyah Banten. Saya bisa membantu informasi fakultas, program studi, jadwal, alur pendaftaran, KIP Kuliah, dan RPL. Ada yang ingin ditanyakan?</div>
-        </div>
-        <div class="input-area">
-            <input type="text" id="userInput" placeholder="Tulis pertanyaanmu...">
-            <button id="sendButton">Kirim</button>
-        </div>
-    </div>
-
     <script src="/js/script.js"></script>
+    <script src="/js/chat-widget.js"></script>
 
 </body>
 </html>

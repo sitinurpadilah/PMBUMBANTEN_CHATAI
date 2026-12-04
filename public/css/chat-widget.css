@@ -1,0 +1,214 @@
+.pmb-chat-widget,
+.pmb-chat-widget * {
+    box-sizing: border-box;
+}
+
+.pmb-chat-widget {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 1100;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.pmb-chat-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 20px;
+    border: 3px solid #f3d266;
+    border-radius: 50px;
+    background: #4a709c;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.pmb-chat-toggle:hover,
+.pmb-chat-send:hover {
+    background: #5c82a6;
+}
+
+.pmb-chat-panel {
+    position: absolute;
+    right: 0;
+    bottom: 74px;
+    display: flex;
+    width: 370px;
+    max-width: calc(100vw - 32px);
+    height: min(500px, calc(100vh - 120px));
+    min-height: 340px;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #e6dec8;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 8px 28px rgba(44, 53, 64, 0.2);
+}
+
+.pmb-chat-panel[hidden] {
+    display: none;
+}
+
+.pmb-chat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    background: #4a709c;
+    color: #fff;
+    font-weight: 600;
+}
+
+.pmb-chat-close {
+    padding: 2px 6px;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
+.pmb-chat-messages {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+    padding: 14px;
+    background: #faf9f6;
+}
+
+.pmb-chat-message {
+    max-width: 86%;
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+.pmb-chat-message--user {
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+    background: #5c82a6;
+    color: #fff;
+}
+
+.pmb-chat-message--assistant {
+    align-self: flex-start;
+    border: 1px solid #f2e3a7;
+    border-bottom-left-radius: 4px;
+    background: #fcf1cc;
+    color: #4a4532;
+}
+
+.pmb-chat-loading {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: fit-content;
+    padding: 10px 14px;
+    border: 1px solid #f2e3a7;
+    border-radius: 14px;
+    background: #fcf1cc;
+    color: #4a4532;
+    font-size: 0.85rem;
+}
+
+.pmb-chat-loading span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #4a709c;
+    animation: pmb-chat-pulse 1s infinite ease-in-out;
+}
+
+.pmb-chat-loading span:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.pmb-chat-loading span:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.pmb-chat-form {
+    display: flex;
+    gap: 8px;
+    padding: 10px;
+    border-top: 1px solid #eee8d5;
+    background: #fff;
+}
+
+.pmb-chat-input {
+    min-width: 0;
+    flex: 1;
+    padding: 9px 14px;
+    border: 1px solid #dcd6c5;
+    border-radius: 20px;
+    font: inherit;
+    font-size: 0.9rem;
+}
+
+.pmb-chat-input:focus {
+    border-color: #4a709c;
+    outline: 2px solid rgba(74, 112, 156, 0.2);
+}
+
+.pmb-chat-send {
+    padding: 9px 16px;
+    border: 0;
+    border-radius: 20px;
+    background: #4a709c;
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+}
+
+.pmb-chat-send:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+@keyframes pmb-chat-pulse {
+    0%, 60%, 100% {
+        opacity: 0.35;
+        transform: translateY(0);
+    }
+
+    30% {
+        opacity: 1;
+        transform: translateY(-3px);
+    }
+}
+
+@media (max-width: 500px) {
+    .pmb-chat-widget {
+        right: 12px;
+        bottom: 12px;
+    }
+
+    .pmb-chat-panel {
+        width: calc(100vw - 24px);
+        max-width: none;
+        height: min(500px, calc(100vh - 100px));
+    }
+
+    .pmb-chat-toggle {
+        padding: 11px 16px;
+        font-size: 0.88rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pmb-chat-loading span {
+        animation: none;
+    }
+}
