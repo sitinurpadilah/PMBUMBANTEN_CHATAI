@@ -5,8 +5,8 @@
 
 .pmb-chat-widget {
     position: fixed;
-    right: 24px;
-    bottom: 24px;
+    right: 22px;
+    bottom: 22px;
     z-index: 1100;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
@@ -14,39 +14,60 @@
 .pmb-chat-toggle {
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 13px 20px;
-    border: 3px solid #f3d266;
-    border-radius: 50px;
-    background: #4a709c;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    gap: 10px;
+    padding: 12px 19px 12px 13px;
+    border: 0;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #1d4775, #4a709c);
+    box-shadow: 0 8px 24px rgba(31, 65, 103, 0.3);
     color: #fff;
     cursor: pointer;
     font: inherit;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     font-weight: 600;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.pmb-chat-toggle:hover,
-.pmb-chat-send:hover {
-    background: #5c82a6;
+.pmb-chat-toggle:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 11px 28px rgba(31, 65, 103, 0.36);
+}
+
+.pmb-chat-toggle:focus-visible,
+.pmb-chat-close:focus-visible,
+.pmb-chat-send:focus-visible {
+    outline: 3px solid #f3d266;
+    outline-offset: 3px;
+}
+
+.pmb-chat-toggle span {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    place-items: center;
+    border-radius: 50%;
+    background: #f3d266;
+    color: #274c75;
+    font-size: 1.05rem;
 }
 
 .pmb-chat-panel {
     position: absolute;
     right: 0;
-    bottom: 74px;
+    bottom: 72px;
     display: flex;
-    width: 370px;
+    width: 380px;
     max-width: calc(100vw - 32px);
-    height: min(500px, calc(100vh - 120px));
-    min-height: 340px;
+    height: min(560px, calc(100vh - 110px));
+    min-height: min(360px, calc(100vh - 90px));
     flex-direction: column;
     overflow: hidden;
-    border: 1px solid #e6dec8;
-    border-radius: 16px;
-    background: #fff;
-    box-shadow: 0 8px 28px rgba(44, 53, 64, 0.2);
+    border: 1px solid rgba(37, 71, 108, 0.12);
+    border-radius: 20px;
+    background: #f7f9fc;
+    box-shadow: 0 20px 60px rgba(25, 48, 74, 0.24);
+    animation: pmb-chat-appear 0.2s ease-out;
 }
 
 .pmb-chat-panel[hidden] {
@@ -57,56 +78,126 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 14px 18px;
-    background: #4a709c;
+    gap: 14px;
+    padding: 17px 18px;
+    background: linear-gradient(120deg, #214b78, #4a709c);
     color: #fff;
-    font-weight: 600;
+}
+
+.pmb-chat-identity {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 12px;
+}
+
+.pmb-chat-avatar {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 14px;
+    background: #fcf1cc;
+    color: #294d75;
+    font-size: 0.82rem;
+    font-weight: 800;
+}
+
+.pmb-chat-heading {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.pmb-chat-title {
+    overflow: hidden;
+    font-size: 0.98rem;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pmb-chat-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.74rem;
+    font-weight: 400;
+}
+
+.pmb-chat-status::before {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #f3d266;
+    content: "";
 }
 
 .pmb-chat-close {
-    padding: 2px 6px;
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    padding: 0;
     border: 0;
-    background: transparent;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.14);
     color: #fff;
     cursor: pointer;
     font: inherit;
-    font-size: 1.4rem;
+    font-size: 1.5rem;
     line-height: 1;
+    place-items: center;
+}
+
+.pmb-chat-close:hover {
+    background: rgba(255, 255, 255, 0.24);
 }
 
 .pmb-chat-messages {
     display: flex;
     flex: 1;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
     overflow-y: auto;
-    padding: 14px;
-    background: #faf9f6;
+    padding: 18px 16px;
+    background:
+        radial-gradient(circle at 1px 1px, rgba(74, 112, 156, 0.06) 1px, transparent 0) 0 0 / 18px 18px,
+        #f7f9fc;
+    overscroll-behavior: contain;
+    scrollbar-color: #c4cfdb transparent;
+    scrollbar-width: thin;
 }
 
 .pmb-chat-message {
-    max-width: 86%;
-    padding: 10px 14px;
-    border-radius: 14px;
+    max-width: 88%;
+    padding: 11px 14px;
+    border-radius: 16px;
     font-size: 0.9rem;
-    line-height: 1.5;
+    line-height: 1.6;
     overflow-wrap: anywhere;
     white-space: pre-line;
 }
 
 .pmb-chat-message--user {
     align-self: flex-end;
-    border-bottom-right-radius: 4px;
-    background: #5c82a6;
+    border-bottom-right-radius: 5px;
+    background: #4a709c;
+    box-shadow: 0 3px 9px rgba(45, 80, 119, 0.14);
     color: #fff;
 }
 
 .pmb-chat-message--assistant {
     align-self: flex-start;
-    border: 1px solid #f2e3a7;
-    border-bottom-left-radius: 4px;
-    background: #fcf1cc;
-    color: #4a4532;
+    border: 1px solid #e8edf2;
+    border-bottom-left-radius: 5px;
+    background: #fff;
+    box-shadow: 0 3px 10px rgba(37, 58, 80, 0.06);
+    color: #344254;
 }
 
 .pmb-chat-loading {
@@ -115,16 +206,16 @@
     gap: 4px;
     width: fit-content;
     padding: 10px 14px;
-    border: 1px solid #f2e3a7;
-    border-radius: 14px;
-    background: #fcf1cc;
-    color: #4a4532;
-    font-size: 0.85rem;
+    border: 1px solid #e8edf2;
+    border-radius: 15px;
+    background: #fff;
+    color: #64748b;
+    font-size: 0.82rem;
 }
 
 .pmb-chat-loading span {
-    width: 5px;
-    height: 5px;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
     background: #4a709c;
     animation: pmb-chat-pulse 1s infinite ease-in-out;
@@ -140,41 +231,82 @@
 
 .pmb-chat-form {
     display: flex;
-    gap: 8px;
-    padding: 10px;
-    border-top: 1px solid #eee8d5;
+    align-items: center;
+    gap: 9px;
+    padding: 13px 14px;
+    border-top: 1px solid #e8edf2;
     background: #fff;
 }
 
 .pmb-chat-input {
     min-width: 0;
     flex: 1;
-    padding: 9px 14px;
-    border: 1px solid #dcd6c5;
-    border-radius: 20px;
+    padding: 12px 15px;
+    border: 1px solid #dce4ec;
+    border-radius: 999px;
+    background: #f8fafc;
+    color: #24364b;
     font: inherit;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.pmb-chat-input::placeholder {
+    color: #8997a7;
 }
 
 .pmb-chat-input:focus {
     border-color: #4a709c;
-    outline: 2px solid rgba(74, 112, 156, 0.2);
+    outline: none;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(74, 112, 156, 0.12);
 }
 
 .pmb-chat-send {
-    padding: 9px 16px;
+    display: grid;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    padding: 0;
     border: 0;
-    border-radius: 20px;
+    border-radius: 50%;
     background: #4a709c;
     color: #fff;
     cursor: pointer;
-    font: inherit;
-    font-weight: 600;
+    place-items: center;
+    transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.pmb-chat-send:hover {
+    transform: translateY(-1px);
+    background: #365f8a;
+}
+
+.pmb-chat-send svg {
+    width: 19px;
+    height: 19px;
 }
 
 .pmb-chat-send:disabled {
     cursor: wait;
     opacity: 0.65;
+    transform: none;
+}
+
+.pmb-chat-send:disabled:hover {
+    background: #4a709c;
+}
+
+@keyframes pmb-chat-appear {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
 @keyframes pmb-chat-pulse {
@@ -198,17 +330,45 @@
     .pmb-chat-panel {
         width: calc(100vw - 24px);
         max-width: none;
-        height: min(500px, calc(100vh - 100px));
+        height: min(560px, calc(100vh - 104px));
+        min-height: min(340px, calc(100vh - 84px));
+        border-radius: 18px;
+    }
+
+    .pmb-chat-header {
+        padding: 15px 15px;
+    }
+
+    .pmb-chat-messages {
+        padding: 15px 12px;
     }
 
     .pmb-chat-toggle {
-        padding: 11px 16px;
-        font-size: 0.88rem;
+        gap: 8px;
+        padding: 9px 15px 9px 10px;
+        font-size: 0.85rem;
+    }
+
+    .pmb-chat-toggle span {
+        width: 32px;
+        height: 32px;
+        flex-basis: 32px;
+    }
+
+    .pmb-chat-panel {
+        bottom: 64px;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .pmb-chat-loading span {
+    .pmb-chat-loading span,
+    .pmb-chat-panel {
         animation: none;
+    }
+
+    .pmb-chat-toggle,
+    .pmb-chat-send,
+    .pmb-chat-input {
+        transition: none;
     }
 }

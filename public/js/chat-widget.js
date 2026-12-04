@@ -4,19 +4,29 @@
     widget.innerHTML = `
         <section class="pmb-chat-panel" id="pmbChatPanel" aria-label="Asisten Virtual PMB" aria-hidden="true" hidden>
             <div class="pmb-chat-header">
-                <span>Asisten Virtual PMB</span>
+                <div class="pmb-chat-identity">
+                    <span class="pmb-chat-avatar" aria-hidden="true">AI</span>
+                    <div class="pmb-chat-heading">
+                        <span class="pmb-chat-title">Asisten PMB</span>
+                        <span class="pmb-chat-status">Siap membantu</span>
+                    </div>
+                </div>
                 <button class="pmb-chat-close" id="pmbChatClose" type="button" aria-label="Tutup chat">&times;</button>
             </div>
             <div class="pmb-chat-messages" id="pmbChatMessages" role="log" aria-live="polite">
                 <div class="pmb-chat-message pmb-chat-message--assistant">Assalamu'alaikum! Saya Asisten Virtual PMB Universitas Muhammadiyah Banten. Saya siap membantu pertanyaan tentang pendaftaran, program studi, jadwal, biaya, beasiswa, dan RPL.</div>
             </div>
             <form class="pmb-chat-form" id="pmbChatForm">
-                <input class="pmb-chat-input" id="pmbChatInput" type="text" maxlength="2000" placeholder="Tulis pertanyaanmu..." aria-label="Tulis pertanyaanmu" autocomplete="off" required>
-                <button class="pmb-chat-send" id="pmbChatSend" type="submit">Kirim</button>
+                <input class="pmb-chat-input" id="pmbChatInput" type="text" maxlength="2000" placeholder="Tanyakan seputar PMB..." aria-label="Tulis pertanyaanmu" autocomplete="off" required>
+                <button class="pmb-chat-send" id="pmbChatSend" type="submit" aria-label="Kirim pesan">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M5 12h13M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
             </form>
         </section>
         <button class="pmb-chat-toggle" id="pmbChatToggle" type="button" aria-expanded="false" aria-controls="pmbChatPanel">
-            <span aria-hidden="true">💬</span> Tanya Asisten PMB
+            <span aria-hidden="true">✦</span> Tanya Asisten PMB
         </button>
     `;
     document.body.appendChild(widget);
